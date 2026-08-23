@@ -1,0 +1,151 @@
+body {
+    font-family: Arial, "Microsoft JhengHei", sans-serif;
+    padding: 20px;
+    background-color: #f4f4f9;
+}
+
+.section {
+    margin-bottom: 25px;
+    background: #fff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.boards-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.board-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.board-divider {
+    font-size: 30px;
+    font-weight: bold;
+    color: #888;
+}
+
+.count-badge {
+    font-size: 14px;
+    color: #00bcd4;
+    margin-left: 10px;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+td {
+    width: 80px;
+    height: 80px;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: bold;
+    position: relative;
+    background-color: #fff;
+    transition: background-color 0.2s, border 0.2s;
+}
+
+#board td.drag-over {
+    background-color: #e0f7fa;
+    border: 2px dashed #00bcd4;
+}
+
+.locked-cell {
+    background-color: #ffebee !important;
+    border: 2px solid #f44336 !important;
+}
+
+.connected-cell {
+    background-color: #e8f5e9 !important;
+    border: 2px solid #4caf50 !important;
+}
+
+#board td img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.value-input {
+    width: 55px;
+    height: 35px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.val-unit {
+    font-size: 13px;
+    color: #555;
+}
+
+/* 分類標籤樣式 */
+.category-tab-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tab-btn {
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    background-color: #e0e0e0;
+    color: #333;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.tab-btn:hover {
+    background-color: #d6d6d6;
+}
+
+.tab-btn.active {
+    background-color: #2196f3;
+    color: #fff;
+}
+
+/* 背包區塊 */
+.puzzle-inventory {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.puzzle-item-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.puzzle-item {
+    width: 65px;
+    height: 65px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    cursor: grab;
+    background-color: #222;
+}
+
+.puzzle-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.piece-count-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #555;
+    margin-top: 4px;
+}

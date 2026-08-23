@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4x4 裝備電路板數值模擬器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>4x4 裝備電路板數值模擬器</h1>
+
+    <!-- 1. 選擇固定裝備部位區塊 -->
+    <div class="section">
+        <h2>選擇固定裝備部位</h2>
+        <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+            <div>
+                <label for="equip-select">選擇要載入的部位：</label>
+                <select id="equip-select">
+                    <option value="none">-- 請選擇部位 --</option>
+                    <option value="top">上衣 (右下角)</option>
+                    <option value="bottom">褲子 (左下角)</option>
+                    <option value="gloves">手套 (右上角)</option>
+                    <option value="shoes">鞋子 (左上角)</option>
+                </select>
+            </div>
+
+            <!-- 手套專屬：團隊技傷勾選框 -->
+            <div id="gloves-option-box" style="display: none; background: #e3f2fd; padding: 6px 12px; border-radius: 6px; border: 1px solid #90caf9;">
+                <label style="cursor: pointer; font-weight: bold; color: #1565c0;">
+                    <input type="checkbox" id="team-skill-chk"> 團隊技傷 (總數值 × 0.8)
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 左右雙盤面區 -->
+    <div class="section">
+        <div class="boards-wrapper">
+            <!-- 左盤面：電路板 -->
+            <div class="board-box">
+                <h2>
+                    電路板 (4x4)
+                    <span class="count-badge">已放置：<span id="puzzle-count">0</span> / 15 塊</span>
+                </h2>
+                <table id="board" border="1"></table>
+            </div>
+
+            <!-- 間隔分界 -->
+            <div class="board-divider">➔</div>
+
+            <!-- 右盤面：電路板數值 -->
+            <div class="board-box">
+                <h2>
+                    電路板數值 (範圍: 0.5% ~ 1.0%)
+                </h2>
+                <table id="value-board" border="1"></table>
+            </div>
+        </div>
+
+        <br>
+        <button id="reset-btn">清空盤面與數值</button>
+    </div>
+
+    <!-- 3. TL 拼圖選擇區 -->
+    <div class="section">
+        <h2>TL 拼圖背包 (拖曳至左側電路板)</h2>
+        
+        <div class="category-tab-bar">
+            <button class="tab-btn active" data-cat="IL">I / L 系列</button>
+            <button class="tab-btn" data-cat="T">T 系列</button>
+            <button class="tab-btn" data-cat="Tc">Tc (複製) 系列</button>
+        </div>
+
+        <div id="tl-inventory" class="puzzle-inventory"></div>
+    </div>
+
+    <!-- 4. 總數值結算面板 -->
+    <div class="section">
+        <h2>📊 最終數值結算</h2>
+        <p>有效連線電路數：<span id="stat-connected">0</span> 塊</p>
+        <p>最終總加成數值：<b id="stat-total-value" style="font-size: 20px; color: #4caf50;">0.00%</b></p>
+        <p>團隊技傷折算數值 (× 0.8)：<b id="stat-team-skill-value" style="font-size: 18px; color: #1976d2;">未啟用</b></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
